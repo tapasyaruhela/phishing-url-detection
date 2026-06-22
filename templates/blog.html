@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScamShield AI - Protecting India, one man at a time</title>
+  <!-- CSS -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1 class="logo">
+      <!-- Custom SVG Shield -->
+      <svg class="shield-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+        <path d="M32 2l26 10v18c0 16-11 30-26 32-15-2-26-16-26-32V12z"
+              fill="none" stroke="#00CFFF" stroke-width="3" />
+        <path d="M32 2l26 10v18c0 16-11 30-26 32-15-2-26-16-26-32V12z"
+              fill="url(#shieldGradient)" />
+        <defs>
+          <linearGradient id="shieldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#1F51FF" />
+            <stop offset="100%" stop-color="#00CFFF" />
+          </linearGradient>
+        </defs>
+      </svg>
+      ScamShield AI
+    </h1>
+    <nav>
+      <a href="index.html" class="active">Home</a>
+      <a href="about.html">About</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+      <button id="signup-toggle">Sign Up</button>
+    </nav>
+  </header>
+  <!-- Sign Up Modal -->
+<div id="signup-modal" class="signup-modal">
+  <div class="signup-content">
+    <span id="close-signup" class="close-btn">&times;</span>
+    <h2>Create Your Account</h2>
+    <form>
+      <input type="text" placeholder="Full Name" required>
+      <input type="email" placeholder="Email Address" required>
+      <input type="password" placeholder="Password" required>
+      <button type="submit">Sign Up</button>
+    </form>
+  </div>
+</div>
+
+
+  <section class="blog">
+  <h2>Latest Scam Alerts & Tips</h2>
+  <p>Stay informed and stay safe with our latest articles.</p>
+
+  <div class="blog-grid">
+    <!-- Phishing Website -->
+    <div class="blog-card">
+      <img src="phishing.webp" alt="Phishing Website">
+      <h3>5 Signs of a Phishing Website</h3>
+      <p>Learn how to spot fake websites before you click.</p>
+      <a href="https://www.kaspersky.com/resource-center/preemptive-safety/phishing-prevention-tips"
+         class="read-more" target="_blank">Read More</a>
+    </div>
+
+    <!-- Shopping Scam -->
+    <div class="blog-card">
+      <img src="shopping scam.webp" alt="Shopping Scam">
+      <h3>Online Shopping Scams to Avoid</h3>
+      <p>Protect your wallet from fraudulent e-commerce sites.</p>
+      <a href="https://globalcybersecuritynetwork.com/blog/the-ultimate-guide-to-avoiding-scams-online-fraud/"
+         class="read-more" target="_blank">Read More</a>
+    </div>
+
+    <!-- Fake Apps -->
+    <div class="blog-card">
+      <img src="fakeapp.jpg" alt="Fake Apps">
+      <h3>The Dangers of Fake Apps</h3>
+      <p>Discover how malicious apps steal your data.</p>
+      <a href="https://kpmg.com/xx/en/our-insights/ai-and-technology/nine-ways-to-spot-a-fake-app.html"
+         class="read-more" target="_blank">Read More</a>
+    </div>
+  </div>
+</section>
+
+
+  <footer>
+    <p>© 2026 ScamShield AI. Protecting India, one message at a time.</p>
+  </footer>
+</body>
+</html>
