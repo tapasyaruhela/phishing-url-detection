@@ -28,10 +28,6 @@ def _load_pickle(path: Path):
 vector = _load_pickle(VECTOR_PATH)
 model = _load_pickle(MODEL_PATH)
 
-# ------------------------------
-# Fast list-based matching (exact-ish)
-# ------------------------------
-
 
 
 def _normalize_for_matching(raw: str) -> str:
@@ -51,11 +47,9 @@ def _normalize_for_matching(raw: str) -> str:
     if (s.startswith("'") and s.endswith("'")) or (s.startswith('"') and s.endswith('"')):
         s = s[1:-1].strip()
 
-    # Decode %xx once (some list entries include encoded sequences)
+   
     s = unquote(s)
 
-    # If the user typed without scheme, urlparse treats it as a path.
-    # Add scheme to reliably parse netloc.
     if not re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*://", s):
         s = "http://" + s
 
@@ -65,13 +59,13 @@ def _normalize_for_matching(raw: str) -> str:
     path = (p.path or "").strip()
     query = (p.query or "").strip()
 
-    # Remove trailing slash (keep root '/').
+   
     if path.endswith("/") and path != "/":
         path = path[:-1]
 
     matched = host + path
 
-    # Keep query only if present to reduce false mismatches.
+    
     if query:
         matched = matched + "?" + query
 
@@ -91,10 +85,10 @@ def _load_phishing_list() -> set:
                 if label == "bad":
                     phishing_set.add(_normalize_for_matching(url))
     except FileNotFoundError:
-        # If file missing, fallback to ML only.
+       
         return set()
     except Exception:
-        # If parsing fails, fallback to ML only.
+       
         return set()
 
     phishing_set.discard("")
@@ -103,9 +97,7 @@ def _load_phishing_list() -> set:
 
 PHISHING_URLS_SET = _load_phishing_list()
 
-# ------------------------------
-# ML preprocessing (must stay consistent with training)
-# ------------------------------
+------------------------
 
 def normalize_url_for_ml(raw: str) -> str:
     """Convert user URL -> stemmed alphabetic tokens -> space-separated string."""
@@ -118,7 +110,7 @@ def normalize_url_for_ml(raw: str) -> str:
 
     tokens = re.findall(r"[A-Za-z]+", url)
 
-    # Stem
+ 
     try:
         from nltk.stem.snowball import SnowballStemmer
 
